@@ -9,6 +9,8 @@ option(MEMORE_ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
 add_library(memore_core STATIC
     src/core/types.hpp
     src/core/types.cpp
+    src/core/generator.hpp
+    src/core/generator.cpp
 )
 
 target_compile_features(memore_core PUBLIC cxx_std_26)
@@ -28,7 +30,19 @@ endif()
 if(MEMORE_BUILD_TESTS)
     enable_testing()
 
-    add_executable(test_types tests/test_types.cpp)
-    target_link_libraries(test_types PRIVATE memore_core)
-    add_test(NAME core.types COMMAND test_types)
+    function(add_cat_test cat name)
+        set(target "test_${cat}_${name}")
+        add_executable(${target} "tests/test_${name}.cpp")
+        target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+        target_link_libraries(${target} PRIVATE memore_core ${ARGN})
+        if(MSVC)
+            target_compile_options(${target} PRIVATE /W4)
+        else()
+            target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+        endif()
+        add_test(NAME "${cat}.${name}" COMMAND ${target})
+    endfunction()
+
+    add_cat_test(core types)
+    add_cat_test(core generator)
 endif()
