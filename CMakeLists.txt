@@ -11,6 +11,9 @@ add_library(memore_core STATIC
     src/core/types.cpp
     src/core/generator.hpp
     src/core/generator.cpp
+    src/core/session.hpp
+    src/core/session.cpp
+    src/core/storage.hpp
 )
 
 target_compile_features(memore_core PUBLIC cxx_std_26)
@@ -45,4 +48,6 @@ if(MEMORE_BUILD_TESTS)
 
     add_cat_test(core types)
     add_cat_test(core generator)
+    add_cat_test(core session)
+    add_cat_test(core storage)
 endif()
