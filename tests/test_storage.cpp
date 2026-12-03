@@ -1,6 +1,7 @@
 #include "core/storage.hpp"
 #include "core/types.hpp"
 #include "test_util.hpp"
+#include <cstdint>
 
 using namespace memore::core;
 

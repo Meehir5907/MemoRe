@@ -10,6 +10,6 @@ BinPackParameters: false
 AlignAfterOpenBracket: BlockIndent
 KeepEmptyLinesAtTheStartOfBlocks: false
 PackConstructorInitializers: NextLine
-AlignConsecutiveAssignments: AcrossEmptyLines
+AlignConsecutiveAssignments: Consecutive
 Standard: Latest
 ---

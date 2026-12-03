@@ -4,6 +4,7 @@
 
 #include <cmath>
 #include <cstdint>
+#include <utility>
 #include <vector>
 
 using namespace memore::core;
@@ -21,8 +22,8 @@ Trial makeDualTrial(uint8_t pos, uint8_t audio) {
 
 int main() {
     SessionConfig cfg;
-    cfg.nLevel                = 2;
-    cfg.baseTrials            = 4;
+    cfg.nLevel     = 2;
+    cfg.baseTrials = 4;
 
     std::vector<Trial> trials = {
         makeDualTrial(1, 2),

@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.30)
 project(MemoRe VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 option(MEMORE_BUILD_TESTS "Build core unit tests" ON)
 option(MEMORE_ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
@@ -50,4 +51,10 @@ if(MEMORE_BUILD_TESTS)
     add_cat_test(core generator)
     add_cat_test(core session)
     add_cat_test(core storage)
+endif()
+
+option(MEMORE_BUILD_APP "Build Qt/QML application" ON)
+
+if(MEMORE_BUILD_APP)
+    add_subdirectory(src/app)
 endif()

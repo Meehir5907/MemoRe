@@ -32,7 +32,7 @@ int main() {
     cfg.matchRate  = 0.25f;
     cfg.seed       = 42;
 
-    auto seqA      = generateSequence(cfg);
+    auto seqA = generateSequence(cfg);
     CHECK(seqA.has_value());
     CHECK(seqA->size() == 22);
 

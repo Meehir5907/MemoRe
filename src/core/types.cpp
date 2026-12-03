@@ -1,4 +1,6 @@
 #include "core/types.hpp"
+#include <cstdint>
+#include <expected>
 
 namespace memore::core {
 

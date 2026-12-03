@@ -17,7 +17,7 @@ struct SessionRecord {
 
 class SessionStore {
   public:
-    virtual ~SessionStore()                                                                 = default;
+    virtual ~SessionStore() = default;
 
     virtual std::expected<void, CoreError> save(const SessionRecord &record)                = 0;
     virtual std::expected<std::vector<SessionRecord>, CoreError> recent(size_t limit) const = 0;
