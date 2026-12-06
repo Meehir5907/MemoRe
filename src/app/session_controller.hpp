@@ -1,5 +1,6 @@
 #pragma once
 
+#include "audio_engine.hpp"
 #include "core/session.hpp"
 #include "core/storage.hpp"
 #include "core/types.hpp"
@@ -35,6 +36,8 @@ class SessionController : public QObject {
     Q_PROPERTY(int totalPoints READ totalPoints NOTIFY summaryChanged)
     Q_PROPERTY(int maxStreak READ maxStreak NOTIFY summaryChanged)
     Q_PROPERTY(QString verdictText READ verdictText NOTIFY summaryChanged)
+    Q_PROPERTY(bool muted READ muted WRITE setMuted NOTIFY audioConfigChanged)
+    Q_PROPERTY(bool showAudioText READ showAudioText WRITE setShowAudioText NOTIFY audioConfigChanged)
 
   public:
     explicit SessionController(QObject *parent = nullptr);
@@ -55,6 +58,10 @@ class SessionController : public QObject {
     int totalPoints() const noexcept;
     int maxStreak() const noexcept;
     QString verdictText() const;
+    bool muted() const noexcept { return audio_.muted(); }
+    bool showAudioText() const noexcept { return showAudioText_; }
+    void setMuted(bool muted);
+    void setShowAudioText(bool show);
 
     void setNLevel(int level);
 
@@ -70,6 +77,7 @@ class SessionController : public QObject {
     void trialChanged();
     void responseChanged();
     void summaryChanged();
+    void audioConfigChanged();
 
   private:
     void beginTrial();
@@ -84,6 +92,8 @@ class SessionController : public QObject {
     int remTrialMs_   = 0;
     int nLevel_       = 2;
     bool stimVisible_ = false;
+    AudioEngine audio_;
+    bool showAudioText_ = false;
 
     std::optional<core::Session> session_;
     std::optional<core::SessionSummary> lastSum_;

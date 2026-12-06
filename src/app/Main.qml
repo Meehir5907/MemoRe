@@ -44,6 +44,12 @@ Window {
     }
 
     Shortcut {
+        sequence: "M"
+        autoRepeat: false
+        onActivated: ctrl.muted = !ctrl.muted
+    }
+
+    Shortcut {
         sequence: "Space"
         autoRepeat: false
         onActivated: {
@@ -158,7 +164,7 @@ Window {
                 Label {
                     anchors.centerIn: board
                     visible: !ctrl.completed
-                    readonly property bool hasAudio: ctrl.stimVisible && ctrl.activeAudio >= 0
+                    readonly property bool hasAudio: ctrl.showAudioText && ctrl.stimVisible && ctrl.activeAudio >= 0
                     text: hasAudio ? stage.audioLabels[ctrl.activeAudio] : (ctrl.paused ? "II" : "+")
                     color: hasAudio ? theme.audio : theme.fgDim
                     font.pixelSize: hasAudio ? 40 : 28
@@ -260,6 +266,20 @@ Window {
                     focusPolicy: Qt.NoFocus
                     enabled: ctrl.running || ctrl.paused
                     onClicked: ctrl.stopSession()
+                }
+
+                Button {
+                    text: ctrl.muted ? "Muted (M)" : "Audio On (M)"
+                    focusPolicy: Qt.NoFocus
+                    highlighted: ctrl.muted
+                    onClicked: ctrl.muted = !ctrl.muted
+                }
+
+                Button {
+                    text: ctrl.showAudioText ? "Hide Letter" : "Show Letter"
+                    focusPolicy: Qt.NoFocus
+                    highlighted: ctrl.showAudioText
+                    onClicked: ctrl.showAudioText = !ctrl.showAudioText
                 }
             }
         }

@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
+#include <qtmetamacros.h>
 #include <utility>
 
 namespace memore::app {
@@ -112,6 +113,22 @@ void SessionController::setNLevel(int level) {
     emit stateChanged();
 }
 
+void SessionController::setMuted(bool muted) {
+    if (audio_.muted() == muted)
+        return;
+
+    audio_.setMuted(muted);
+    emit audioConfigChanged();
+}
+
+void SessionController::setShowAudioText(bool show) {
+    if (showAudioText_ == show)
+        return;
+
+    showAudioText_ = show;
+    emit audioConfigChanged();
+}
+
 void SessionController::startSession() {
     stimTimer_.stop();
     trialTimer_.stop();
@@ -153,6 +170,7 @@ void SessionController::togglePause() {
         remTrialMs_ = trialTimer_.isActive() ? std::max(0, trialTimer_.remainingTime()) : 0;
         stimTimer_.stop();
         trialTimer_.stop();
+        audio_.stopAll();
         if (session_->pause()) {
             emit stateChanged();
             emit trialChanged();
@@ -174,6 +192,7 @@ void SessionController::togglePause() {
 void SessionController::stopSession() {
     stimTimer_.stop();
     trialTimer_.stop();
+    audio_.stopAll();
     remStimMs_   = 0;
     remTrialMs_  = 0;
     stimVisible_ = false;
@@ -194,6 +213,10 @@ void SessionController::respondAudio() {
 void SessionController::beginTrial() {
     const auto &cfg = session_->config();
     stimVisible_    = true;
+
+    if (auto trial = session_->currentTrial())
+        audio_.play(static_cast<int>(trial->symbols[1]));
+
     stimTimer_.start(static_cast<int>(cfg.stimMs));
     trialTimer_.start(static_cast<int>(cfg.stimMs + cfg.isiMs));
 
@@ -231,6 +254,7 @@ void SessionController::submitChannel(core::Channel ch) {
 void SessionController::finishSession() {
     stimTimer_.stop();
     trialTimer_.stop();
+    audio_.stopAll();
     stimVisible_ = false;
 
     if (auto sum = session_->summary()) {
