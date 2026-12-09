@@ -11,7 +11,11 @@
 #include <qtresource.h>
 
 static void initAudioAssets() {
-    Q_INIT_RESOURCE(audio_assets);
+    static const bool init = [] {
+        Q_INIT_RESOURCE(audio_assets);
+        return true;
+    }();
+    (void)init;
 }
 
 namespace memore::app {
