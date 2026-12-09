@@ -6,6 +6,7 @@ set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 option(MEMORE_BUILD_TESTS "Build core unit tests" ON)
 option(MEMORE_ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
+option(MEMORE_BUILD_APP "Build Qt/QML application" ON)
 
 add_library(memore_core STATIC
     src/core/types.hpp
@@ -31,6 +32,10 @@ if(MEMORE_ENABLE_SANITIZERS AND NOT MSVC)
     target_link_options(memore_core PUBLIC -fsanitize=address,undefined)
 endif()
 
+if(MEMORE_BUILD_APP)
+    add_subdirectory(src/app)
+endif()
+
 if(MEMORE_BUILD_TESTS)
     enable_testing()
 
@@ -51,10 +56,12 @@ if(MEMORE_BUILD_TESTS)
     add_cat_test(core generator)
     add_cat_test(core session)
     add_cat_test(core storage)
-endif()
 
-option(MEMORE_BUILD_APP "Build Qt/QML application" ON)
-
-if(MEMORE_BUILD_APP)
-    add_subdirectory(src/app)
+    if(MEMORE_BUILD_APP)
+        find_package(Qt6 REQUIRED COMPONENTS Test)
+        add_cat_test(app controller memore_app Qt6::Test)
+        set_tests_properties(app.controller PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen;ASAN_OPTIONS=detect_leaks=0"
+        )
+    endif()
 endif()

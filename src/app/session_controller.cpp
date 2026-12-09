@@ -247,7 +247,8 @@ void SessionController::submitChannel(core::Channel ch) {
     if (!session_ || session_->state() != core::SessionState::Running)
         return;
 
-    if (session_->submitResponse(ch))
+    const auto prev = session_->currentResponseMask();
+    if (session_->submitResponse(ch) && session_->currentResponseMask() != prev)
         emit responseChanged();
 }
 

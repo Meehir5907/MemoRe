@@ -8,6 +8,11 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
+#include <qtresource.h>
+
+static void initAudioAssets() {
+    Q_INIT_RESOURCE(audio_assets);
+}
 
 namespace memore::app {
 
@@ -27,6 +32,7 @@ constexpr std::array<const char *, AudioEngine::kClipCount> kClipPaths = {
 }
 
 AudioEngine::AudioEngine(QObject *parent) : QObject(parent) {
+    initAudioAssets();
     for (size_t i = 0; i < kClipCount; ++i) {
         clips_[i].setSource(QUrl(QString::fromLatin1(kClipPaths[i])));
         clips_[i].setLoopCount(1);

@@ -2,13 +2,12 @@ find_package(Qt6 REQUIRED COMPONENTS Quick QuickControls2 Multimedia)
 
 qt_standard_project_setup(REQUIRES 6.5)
 
-qt_add_executable(memore
-    main.cpp
-)
+qt_add_library(memore_app STATIC)
 
-qt_add_qml_module(memore
+qt_add_qml_module(memore_app
     URI MemoRe
     VERSION 1.0
+    OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/MemoRe"
     SOURCES
         audio_engine.hpp
         audio_engine.cpp
@@ -18,7 +17,7 @@ qt_add_qml_module(memore
         Main.qml
 )
 
-qt_add_resources(memore "audio_assets"
+qt_add_resources(memore_app "audio_assets"
     PREFIX "/audio"
     BASE "${CMAKE_SOURCE_DIR}/assets/audio"
     FILES
@@ -32,17 +31,28 @@ qt_add_resources(memore "audio_assets"
         "${CMAKE_SOURCE_DIR}/assets/audio/t.wav"
 )
 
-target_include_directories(memore PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(memore_app PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
-target_link_libraries(memore PRIVATE
+target_link_libraries(memore_app PUBLIC
     memore_core
     Qt6::Quick
     Qt6::QuickControls2
     Qt6::Multimedia
 )
 
+qt_add_executable(memore
+    main.cpp
+)
+
+target_link_libraries(memore PRIVATE
+    memore_app
+    memore_appplugin
+)
+
 if(MSVC)
+    target_compile_options(memore_app PRIVATE /W4)
     target_compile_options(memore PRIVATE /W4)
 else()
+    target_compile_options(memore_app PRIVATE -Wall -Wextra)
     target_compile_options(memore PRIVATE -Wall -Wextra)
 endif()
