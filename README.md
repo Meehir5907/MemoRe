@@ -39,7 +39,7 @@ Use the **`-`** and **`+`** buttons at the top left between sessions to pick you
 Prebuilt binaries are not published yet. To build and run MemoRe on desktop, you need **CMake 3.30+**, a **C++26 compiler**, and **Qt 6** (`Quick`, `QuickControls2`, and `Multimedia`).
 
 ```bash
-git clone [https://github.com/Meehir5907/MemoRe.git](https://github.com/Meehir5907/MemoRe.git)
+git clone https://github.com/Meehir5907/MemoRe.git
 cd MemoRe
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DMEMORE_BUILD_TESTS=OFF
 cmake --build build
